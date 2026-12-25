@@ -1,0 +1,39 @@
+{
+ "id": "./",
+ "name": "현상수배 서울",
+ "short_name": "현상수배 서울",
+ "description": "현상금은 날마다 뛰고 쫓는 사람도 늘어난다. USB를 들고 서울에서 부산까지, 그리고 베네치아까지 도망치는 블록 3D 추격 게임. 최대 5명이 같이 할 수 있다.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#000000",
+ "theme_color": "#1a2036",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
