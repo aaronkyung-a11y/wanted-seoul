@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """설치되는 앱(PWA)판을 만든다: dev/src + dev/pwa → index.html, sw.js, manifest.webmanifest, VERSION, versions/"""
 import sys, os, json, hashlib, re, shutil
-VER = '0.8.0'
+VER = '0.9.0'
 SRC, PWA, OUT = [os.path.abspath(a) for a in sys.argv[1:4]]
 URL = 'https://aaronkyung-a11y.github.io/wanted-seoul/'
 NAMES = []
@@ -13,7 +13,7 @@ def clean(s):
     return s
 def one(s, a, b):
     assert s.count(a) == 1, (s.count(a), a[:80]); return s.replace(a, b)
-ORDER = '10-core 20-world 25-busan 27-venice 30-render 40-audio 50-game 55-parkour 57-journey 58-episode2 59-family 60-draw 62-hide 65-net @66-web 67-story @69-app 70-ui'.split()
+ORDER = '10-core 20-world 25-busan 27-venice 30-render 40-audio 50-game 55-parkour 57-journey 58-episode2 59-family 60-draw 62-hide 63-dodge 65-net @66-web 67-story @69-app 70-ui'.split()
 js = {n: clean(rd(f"{PWA if n[0] == '@' else SRC}/{n.lstrip('@')}.js")) for n in ORDER}
 # 방은 Claude 대신 66-web 이 잇는다
 n = js['65-net']; i = n.index('let roomP = null;'); j = n.index('\n', i); n = n[:i] + 'const roomApi = () => Promise.resolve(WEBROOM);' + n[j:]
