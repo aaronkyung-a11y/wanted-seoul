@@ -66,7 +66,7 @@ function famChaser(f) {
 }
 // 가족을 쫓는 사람: 가족의 발자국을 따라간다. 이안이를 보면 바로 이쪽으로 온다
 function famHunt(h, dt) {
-  const f = fams[h.tg]; if (!f || !want_(h.tg) || f.off || G.ep != 2) { delete h.tg; return false; } const px = P.x - h.x, pz = P.z - h.z, pd = hypot(px, pz); if (pd < 6.5 && P.hide <= 0 && P.cage <= 0 && abs(P.y - h.y) < 2.5 && h.stun <= 0) { delete h.tg; h.st = 'spot'; h.t = .35; UI.say(h, pickR(['어? 진짜가 여기 있다!', '노란 후드티다!', '큰 게 걸렸다!']), 1.4); return true; }
+  const f = fams[h.tg]; if (!f || !want_(h.tg) || f.off || G.ep != 2) { delete h.tg; return false; } const px = P.x - h.x, pz = P.z - h.z, pd = hypot(px, pz); if (pd < 6.5 && !hidden_() && P.cage <= 0 && abs(P.y - h.y) < 2.5 && h.stun <= 0 && sight(h.x, h.y + 1.6, h.z, P.x, P.y + 1.3, P.z)) { delete h.tg; h.st = 'spot'; h.t = .35; UI.say(h, pickR(['어? 진짜가 여기 있다!', '노란 후드티다!', '큰 게 걸렸다!']), 1.4); return true; }
   const dx = f.x - h.x, dz = f.z - h.z, d = hypot(dx, dz) || .01; if (d > 70 || pd > 135) { h.gone = true; return true; } h.gr = 0; let tx, tz; if (d < 14 && clear(h.x, h.z, f.x, f.z)) { tx = dx; tz = dz; h.way = null; } else {
     h.gt = (h.gt || 0) - dt; if (h.gt <= 0) { h.gt = .35; h.cr = null; for (const c of f.tr) if (hypot(c[0] - h.x, c[1] - h.z) < 18 && clear(h.x, h.z, c[0], c[1])) { h.cr = c; break; } if (!h.cr && !(h.way && h.wi < h.way.length)) { h.way = walkPath(h.x, h.z, f.x, f.z); h.wi = 0; h.gt = .8; if (!h.way) h.lost = (h.lost || 0) + 1; if (h.lost > 6) { h.gone = true; return true; } } }
     const c = h.cr || h.way && h.way[h.wi]; if (c) { tx = c[0] - h.x; tz = c[1] - h.z; if (!h.cr && hypot(tx, tz) < .8) h.wi++; } else { tx = dx; tz = dz; } }
@@ -97,7 +97,7 @@ function rolePush() {
 const FBW = () => G.hunters.filter(h => h.k == 'f' && h.st != 'out' && h.hp > 0);
 function startBoss() {
   const n = clamp(G.fbn || 10, 1, 10), A = AR(); G.fbn = 0; G.boss = { sq: 1, st: 'drop', t: 0, x: A.x, z: A.z, y: A.y, yaw: atan2(P.x - A.x, P.z - A.z), hp: n, max: 10, cd: 2, phase: 0, flash: 0 };
-  for (let i = 0; i < n; i++) { let x = A.x + (i % 5 - 2) * 2.1, z = A.z + (i < 5 ? -1.5 : 1.5); if (solid(x, z, .4, A.y + .6, A.y + 1.7, null)) { x = A.x + rnd(-2, 2); z = A.z + rnd(-2, 2); } const h = mkHunter('f', x, z); h.y = A.y + 23; h.st = 'rope'; h.t = -.18 * i - .5; h.hp = ({ easy: 1.3, normal: 2, hard: 2.7 }[G.diff]) * (G.ep == 2 ? 1.7 : 1) + (team() > 2 ? .6 : 0); h.shield = true; h.ground = false; h.yaw = G.boss.yaw; }
+  for (let i = 0; i < n; i++) { let x = A.x + (i % 5 - 2) * 2.1, z = A.z + (i < 5 ? -1.5 : 1.5); if (solid(x, z, .4, A.y + .6, A.y + 1.7, null)) { x = A.x + rnd(-2, 2); z = A.z + rnd(-2, 2); } const h = mkHunter('f', x, z); h.y = A.y + 23; h.st = 'rope'; h.t = -.18 * i - .5; h.hp = ({ easy: 1.3, normal: 2, hard: 2.7 }[G.diff]) * (G.ep == 2 ? 1.7 : .75) + (team() > 2 ? .6 : 0); h.shield = true; h.ground = false; h.yaw = G.boss.yaw; }
   UI.banner('FBI 방패 부대 10명 도착', G.ep == 2 ? '밀치기로 방패를 부수고 바다에 빠트리자' : '방패는 발차기를 막는다. 밀치기로 부순 다음 차자'); SFX.news(); noise(4, 70, 160, .5, .8); for (let i = 0; i < 16; i++) tone(58, 44, .09, 'square', .07, i * .2);
 }
 function aimAt(b_) { let T_ = P.cage > 0 || G.mode != 'play' ? null : P, id = '', d = T_ ? hypot(P.x - b_.x, P.z - b_.z) : 1e9; if (NET.on) for (const q of here()) if (q.cage <= 0 && q.md == 'play') { const e = hypot(q.P.x - b_.x, q.P.z - b_.z) + 1; if (e < d) { d = e; T_ = q.P; id = q.id; } } return [T_, id, d]; }

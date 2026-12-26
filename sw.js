@@ -1,6 +1,6 @@
 /* 현상수배 서울 — 서비스 워커. 게임 파일을 전부 받아 두어 인터넷이 없어도 열린다(같이 하기만 인터넷이 필요하다).
    MAN 은 build_pwa.py 가 채운다(경로: 내용의 지문). 지문이 바뀐 파일만 새로 받는다. */
-var VER = '0.7.0', MAN = {"index.html": "88c88c1f30", "manifest.webmanifest": "c2723fe879", "lib/three.min.js": "7a7802bf4f", "fonts/body.woff2": "15ac02bf54", "fonts/bold.woff2": "e57e18734a", "fonts/head.woff2": "06a34ef882", "icons/icon-180.png": "d4e1ff545e", "icons/icon-192.png": "d7b3cc5f59", "icons/icon-512.png": "a879babe97"}, NAME = 'wanted-seoul';
+var VER = '0.8.0', MAN = {"index.html": "c3fad3df6d", "manifest.webmanifest": "c2723fe879", "lib/three.min.js": "7a7802bf4f", "fonts/body.woff2": "15ac02bf54", "fonts/bold.woff2": "e57e18734a", "fonts/head.woff2": "06a34ef882", "icons/icon-180.png": "d4e1ff545e", "icons/icon-192.png": "d7b3cc5f59", "icons/icon-512.png": "a879babe97"}, NAME = 'wanted-seoul';
 var key = function (p) { return new URL(p, registration.scope).href + '?h=' + MAN[p]; };
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(NAME).then(function (c) {
